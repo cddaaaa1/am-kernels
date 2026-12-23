@@ -1,7 +1,7 @@
 #include <stdint.h>
 
 #define SPI_BASE    0x10001000u
-#define SPI_TX      (SPI_BASE + 0x00u)
+#define SPI_TX0     (SPI_BASE + 0x00u)
 #define SPI_RX      (SPI_BASE + 0x00u)
 #define SPI_CTRL    (SPI_BASE + 0x10u)
 #define SPI_DIVIDER (SPI_BASE + 0x14u)
@@ -15,7 +15,7 @@ int main(const char *args) {
   const uint32_t ctrl = 0x2210u;
   const uint32_t go = 1u << 8;
 
-  *(volatile uint32_t *)SPI_TX      = input << 8;
+  *(volatile uint32_t *)SPI_TX0     = input << 8;
   *(volatile uint32_t *)SPI_CTRL    = ctrl;
   *(volatile uint32_t *)SPI_DIVIDER = 1u;
   *(volatile uint32_t *)SPI_SS      = 1u << 7;
