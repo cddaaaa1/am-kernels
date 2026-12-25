@@ -1,3 +1,5 @@
+// Workbench dc4aa130136b: boot from MROM and load char_test.bin (24 bytes) into Flash.
+// Keep instruction fetches off SPI while copying the payload to SRAM.
 #include <stdint.h>
 
 #define SPI_BASE    0x10001000u

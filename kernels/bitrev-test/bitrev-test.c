@@ -1,3 +1,5 @@
+// Workbench 6b614bccc980: boot from MROM with BitRev on SPI SS7.
+// XIP instruction fetches would reselect Flash on SS0 during this test.
 #include <stdint.h>
 
 #define SPI_BASE    0x10001000u

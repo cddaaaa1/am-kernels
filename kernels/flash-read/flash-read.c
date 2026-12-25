@@ -1,3 +1,5 @@
+// Workbench 6b614bccc980: boot from MROM with Flash word 0 set to 0x12345678.
+// XIP instruction fetches would overwrite the SPI registers used below.
 #include <stdint.h>
 
 #define SPI_BASE    0x10001000u
