@@ -3,10 +3,11 @@
 
 #define SRAM_BASE  0x0f000000u
 #define PSRAM_BASE 0x80000000u
+#define PSRAM_SIZE 0x00400000u
 
 int main(const char *args) {
   const uintptr_t base = PSRAM_BASE;
-  const uintptr_t end = base + 0x10u;
+  const uintptr_t end = base + PSRAM_SIZE;
   uintptr_t addr;
 
   // 8-bit
@@ -19,11 +20,14 @@ int main(const char *args) {
   addr = base;
   do {
     uint8_t val = *(volatile uint8_t *)addr;
-    printf("[ 8-bit] addr=0x%08x read=0x%02x %s\n",
-           (unsigned)addr, (unsigned)val, val == (uint8_t)addr ? "PASS" : "FAIL");
-    if (val != (uint8_t)addr) return 1;
+    if (val != (uint8_t)addr) {
+      printf("[%d-bit] FAIL addr=0x%08x read=0x%08x\n", 8,
+             (unsigned)addr, (unsigned)val);
+      return 1;
+    }
     addr += 1;
   } while (addr < end);
+  printf("[%d-bit] PASS\n", 8);
 
   // 16-bit
   addr = base;
@@ -35,11 +39,14 @@ int main(const char *args) {
   addr = base;
   do {
     uint16_t val = *(volatile uint16_t *)addr;
-    printf("[16-bit] addr=0x%08x read=0x%04x %s\n",
-           (unsigned)addr, (unsigned)val, val == (uint16_t)addr ? "PASS" : "FAIL");
-    if (val != (uint16_t)addr) return 2;
+    if (val != (uint16_t)addr) {
+      printf("[%d-bit] FAIL addr=0x%08x read=0x%08x\n", 16,
+             (unsigned)addr, (unsigned)val);
+      return 2;
+    }
     addr += 2;
   } while (addr < end);
+  printf("[%d-bit] PASS\n", 16);
 
   // 32-bit
   addr = base;
@@ -51,11 +58,14 @@ int main(const char *args) {
   addr = base;
   do {
     uint32_t val = *(volatile uint32_t *)addr;
-    printf("[32-bit] addr=0x%08x read=0x%08x %s\n",
-           (unsigned)addr, (unsigned)val, val == (uint32_t)addr ? "PASS" : "FAIL");
-    if (val != (uint32_t)addr) return 3;
+    if (val != (uint32_t)addr) {
+      printf("[%d-bit] FAIL addr=0x%08x read=0x%08x\n", 32,
+             (unsigned)addr, (unsigned)val);
+      return 3;
+    }
     addr += 4;
   } while (addr < end);
+  printf("[%d-bit] PASS\n", 32);
 
   // 64-bit
   addr = base;
@@ -67,11 +77,14 @@ int main(const char *args) {
   addr = base;
   do {
     uint64_t val = *(volatile uint64_t *)addr;
-    printf("[64-bit] addr=0x%08x read=0x%08x%08x %s\n",
-           (unsigned)addr, (unsigned)(val >> 32), (unsigned)val, val == (uint64_t)addr ? "PASS" : "FAIL");
-    if (val != (uint64_t)addr) return 4;
+    if (val != (uint64_t)addr) {
+      printf("[%d-bit] FAIL addr=0x%08x read=0x%08x%08x\n", 64,
+             (unsigned)addr, (unsigned)(val >> 32), (unsigned)val);
+      return 4;
+    }
     addr += 8;
   } while (addr < end);
+  printf("[%d-bit] PASS\n", 64);
 
   return 0;
 }
