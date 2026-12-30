@@ -4,10 +4,12 @@
 #define SRAM_BASE  0x0f000000u
 #define PSRAM_BASE 0x80000000u
 #define PSRAM_SIZE 0x00400000u
+#define SDRAM_BASE 0xa0000000u
+#define ONE_KB     0x400u
 
 int main(const char *args) {
-  const uintptr_t base = PSRAM_BASE;
-  const uintptr_t end = base + PSRAM_SIZE;
+  const uintptr_t base = SDRAM_BASE;
+  const uintptr_t end  = base + ONE_KB;
   uintptr_t addr;
 
   // 8-bit
